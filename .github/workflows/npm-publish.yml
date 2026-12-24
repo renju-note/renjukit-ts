@@ -7,13 +7,13 @@ jobs:
   build_and_publish:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7.0.1
     - run: |
         NPM_PACKAGE_VERSION="$(echo $RELEASE_TAG_NAME | sed s/v//)"
         sed -i -e 's/"version": "0.0.0-dev"/"version": "'"$NPM_PACKAGE_VERSION"'"/' package.json
       env:
         RELEASE_TAG_NAME: ${{ github.event.release.tag_name }}
-    - uses: actions/setup-node@v2
+    - uses: actions/setup-node@v7.2.0
       with:
         node-version: '18'
         registry-url: 'https://registry.npmjs.org/'
